@@ -266,7 +266,7 @@ const timelineData = {
                     year: "2025",
                     category: "athletics",
                     links: [
-                        { label: "World University Games", url: "https://www.fisu.net/fisu-games/summer" }
+                        { label: "World University Games 2025", url: "https://www.rhineruhr2025.com/en" }
                     ]
                 },
                 {
