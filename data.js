@@ -319,8 +319,8 @@ const timelineData = {
                 {
                     id: "l9n8",
                     title: "Tribe V2 Interp",
-                    description: "Pre-print on Tribe V2 interpretability",
-                    details: "Pre-print of my paper on neural and cortical selectivity in the brain in Tribe V2. Click to open on arXiv.",
+                    description: "Paper on Tribe V2 interpretability, AIAS+ 2026 best papers",
+                    details: "My paper on neural and cortical selectivity in the brain in Tribe V2, published in the best papers section at AIAS+ 2026. Click to open on arXiv.",
                     year: "2026",
                     category: "tech",
                     url: "https://arxiv.org/abs/2605.13904"
