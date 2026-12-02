@@ -9,6 +9,132 @@
       "source": "/papers/llm-bias.pdf",
       "destination": "https://arxiv.org/abs/2605.23825",
       "permanent": true
+    },
+    {
+      "source": "/the-economics-of-cyber-crime-are",
+      "destination": "/the-economics-of-cyber-crime-are-changing",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts-on-ai-that-i-will-inevitably",
+      "destination": "/thoughts-on-ai-that-i-will-inevitably-change",
+      "permanent": true
+    },
+    {
+      "source": "/the-economics-of-cyber-crime-are",
+      "destination": "/the-economics-of-cyber-crime-are-changing",
+      "permanent": true
+    },
+    {
+      "source": "/thoughts-on-ai-that-i-will-inevitably",
+      "destination": "/thoughts-on-ai-that-i-will-inevitably-change",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/writing",
+      "destination": "/writing/index.html"
+    },
+    {
+      "source": "/tireless-guardians",
+      "destination": "/writing/tireless-guardians.html"
+    },
+    {
+      "source": "/wearables-of-loving-grace",
+      "destination": "/writing/wearables-of-loving-grace.html"
+    },
+    {
+      "source": "/turning-24",
+      "destination": "/writing/turning-24.html"
+    },
+    {
+      "source": "/the-economics-of-cyber-crime-are-changing",
+      "destination": "/writing/the-economics-of-cyber-crime-are-changing.html"
+    },
+    {
+      "source": "/why-are-llms-nondeterministic",
+      "destination": "/writing/why-are-llms-nondeterministic.html"
+    },
+    {
+      "source": "/movement-as-music",
+      "destination": "/writing/movement-as-music.html"
+    },
+    {
+      "source": "/thoughts-on-ai-that-i-will-inevitably-change",
+      "destination": "/writing/thoughts-on-ai-that-i-will-inevitably-change.html"
+    },
+    {
+      "source": "/the-six-nations-returns",
+      "destination": "/writing/the-six-nations-returns.html"
+    },
+    {
+      "source": "/a-world-cup-to-remember",
+      "destination": "/writing/a-world-cup-to-remember.html"
+    },
+    {
+      "source": "/new-zealand-vs-south-africa",
+      "destination": "/writing/new-zealand-vs-south-africa.html"
+    },
+    {
+      "source": "/a-tale-of-two-semis",
+      "destination": "/writing/a-tale-of-two-semis.html"
+    },
+    {
+      "source": "/england-v-south-africa",
+      "destination": "/writing/england-v-south-africa.html"
+    },
+    {
+      "source": "/new-zealand-vs-argentina",
+      "destination": "/writing/new-zealand-vs-argentina.html"
+    },
+    {
+      "source": "/revenge-of-the-south",
+      "destination": "/writing/revenge-of-the-south.html"
+    },
+    {
+      "source": "/england-v-fiji",
+      "destination": "/writing/england-v-fiji.html"
+    },
+    {
+      "source": "/south-africa-v-france",
+      "destination": "/writing/south-africa-v-france.html"
+    },
+    {
+      "source": "/wales-vs-argentina",
+      "destination": "/writing/wales-vs-argentina.html"
+    },
+    {
+      "source": "/ireland-v-new-zealand",
+      "destination": "/writing/ireland-v-new-zealand.html"
+    },
+    {
+      "source": "/a-close-shave",
+      "destination": "/writing/a-close-shave.html"
+    },
+    {
+      "source": "/the-last-chance-saloon",
+      "destination": "/writing/the-last-chance-saloon.html"
+    },
+    {
+      "source": "/ireland-reign-supreme",
+      "destination": "/writing/ireland-reign-supreme.html"
+    },
+    {
+      "source": "/its-all-eddies-fault-long-live-eddie",
+      "destination": "/writing/its-all-eddies-fault-long-live-eddie.html"
+    },
+    {
+      "source": "/fiji-welcome-to-tier-1",
+      "destination": "/writing/fiji-welcome-to-tier-1.html"
+    },
+    {
+      "source": "/round-1-going-on-round-2",
+      "destination": "/writing/round-1-going-on-round-2.html"
+    },
+    {
+      "source": "/its-finally-here",
+      "destination": "/writing/its-finally-here.html"
     }
   ]
 }

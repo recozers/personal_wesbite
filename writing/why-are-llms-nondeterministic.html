@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why are LLMs Nondeterministic? | Stuart Bladon</title>
+    <meta name="description" content="For people who don’t understand GPUs">
+    <meta name="theme-color" content="#fafaf7">
+    <link rel="canonical" href="https://www.5tu.art/why-are-llms-nondeterministic">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Why are LLMs Nondeterministic?">
+    <meta property="og:description" content="For people who don’t understand GPUs">
+    <meta property="og:url" content="https://www.5tu.art/why-are-llms-nondeterministic">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23141412' stroke-width='2'%3E%3Cpath d='M9 9L23 16L9 23' fill='none'/%3E%3Ccircle cx='9' cy='9' r='4.5' fill='%23fff'/%3E%3Ccircle cx='9' cy='23' r='4.5' fill='%23fff'/%3E%3Ccircle cx='23' cy='16' r='4.5' fill='%23141412'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/writing/writing.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <a href="/" class="site-name">Stuart Bladon</a>
+        <a href="/writing">Writing</a>
+    </nav>
+    <article class="post">
+        <header class="post-head">
+            <time datetime="2025-09-14">14 September 2025</time>
+            <h1>Why are LLMs Nondeterministic?</h1>
+            <p class="dek">For people who don’t understand GPUs</p>
+        </header>
+        <div class="post-body">
+<p><em>f you understand GPUs, transformer architecture, and matrix multiplication, you should read <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" rel="noopener">the article that inspired this piece</a></em></p><p>When you go to ChatGPT, why is it that when you type the exact same question as someone else, you get a different answer? The answer you will get from someone who has a small amount of experience with AI is ‘temperature’. This is the formal name for the process of sprinkling in some randomness to answers, to give answers a bit of flair. At the very core, LLMs predict the next word (ish). If the last few words were: ‘the chicken is…’ an LLM might pick ‘tasty’. It picks this because across the huge amounts of writing it has seen, it knows that this is the most likely next word. However, this is not the only option. The chicken could be ‘delicious’ or it could be ‘flying’ both of which are more exciting in their own way. Temperature is a way of turning up the creativity on LLMs, telling them to occasionally choose a less likely next word. The higher the temperature value, the more often it chooses less likely next tokens.</p><p>So if we put temperature at 0, we should get the same results for the same query, right? Weirdly, no. Even though we’re using the same model, telling it to always pick the most likely next token, we don’t get reproducible results. Why is that? The answer lies with something called floating point non-associativity. I know that sounds complicated, but its not. The core feature is this:</p><p>A + (B + C) ≠ (A + B) + C</p><p>If you really dislike anything to do with maths, skip the bit in italics.</p><p><em>Floating point addition often loses ‘exactness’ when we add numbers with different scales. Say 133 versus 1.33.</em></p><p><em>133+1.33 =134.33 if we are being ‘exact’. But floating point addition (what computers do) will store this as 134. Since we only have 3 significant figures we must drop the final .33 (there’s some nuance here, computers obviously don’t use 3 sig figs, but this is the general idea).</em></p><p><em>Now imagine the following:</em></p><p><em>(133 + 1.33) + 1.22 vs 133 + (1.33 + 1.22)</em></p><p><em>(133 + 1.33) we established will be stored as 134, add 1.22 and we will get 135.</em></p><p><em>133 + (1.33 + 1.22), we do the brackets first and get 2.55, 133 + 2.55 = 136</em></p><p><em>The order of operations here causes us to get to a different answer, regardless of the same numbers being added together.</em></p><p>For a pure mental model, imagine building a house, but your partner only tells you one thing they want at a time. Image they tell you they want a big dining room, you’ll build it that way. Then they tell you they want an open plan kitchen that leads into the dining room. You’ll now be building the kitchen as an extension to the dining room. If on the other hand they told you first they wanted an open plan kitchen into the dining room, you’ll build the two side by side, when they then tell you they want the dining room to be really big then it would probably end up being stretched out to get some more size. They’ve still told you they want a large dining room and an open plan kitchen, but the order changes the finished product significantly.</p><p>The above example is an extreme simplification that captures the core importance of order of operations leading to different outcomes. Since LLMs are really just a huge number of mathematical operations, this is why we get different answers from the same input. Pretty remarkable.</p><p>The reasons why the order of operations ends up being different is less straightforward. The most important reason is something called batch invariance.</p><p>In an ideal world, the maths inside an LLM would always give the same answer no matter how requests are grouped together (“batched”). But current systems don’t always guarantee that. To serve thousands of users quickly, big LLM servers dynamically batch requests to make matrix multiplications run faster. They ask the computer to run multiple requests side by side. The catch is: when the batch size changes depending on server load, the order of floating-point operations changes slightly. Because floating-point math isn’t perfectly exact as we explored earlier, those tiny changes can ripple forward and produce very different answers.</p><p>Think back to our house metaphor. Suppose a builder gets an order for 6000 dining rooms and 3000 kitchens. To be efficient, they might decide to do all 6000 dining rooms first, then the 3000 kitchens. On another day, if the ratio flips, they might do the kitchens first and the dining rooms second. Either way, the requests are the same, but the order of work is different, which leads to noticeably different houses, even though the customer instructions didn’t change.</p><p>The exciting thing is that theoretically, this is now a solved problem. If you want to read about how thinking machines have overcome this problem of non determinism, and perhaps have this explained to you in more detail, please read the article linked above.</p>
+        </div>
+    </article>
+    <nav class="post-pager">
+        <a class="newer" href="/the-economics-of-cyber-crime-are-changing"><span>Newer</span>The Economics of Cyber-Crime are changing</a>
+        <a class="older" href="/movement-as-music"><span>Older</span>Movement as music</a>
+    </nav>
+    <footer class="site-foot">
+        <a href="/writing">All writing</a>
+        <a href="/">Home</a>
+    </footer>
+</body>
+</html>

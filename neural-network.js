@@ -450,8 +450,11 @@ class NeuralNetworkViz {
             node.links.forEach(link => {
                 const a = document.createElement('a');
                 a.href = link.url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
+                // Pages on this site (the writing) open in place; other sites in a new tab.
+                if (/^https?:\/\//.test(link.url)) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
                 a.textContent = link.label;
                 this.modalLinks.appendChild(a);
             });

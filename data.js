@@ -170,7 +170,7 @@ const timelineData = {
                     year: "2023",
                     category: "writing",
                     links: [
-                        { label: "Read the Newsletter", url: "https://stuartbladon.substack.com" }
+                        { label: "Read the Writing", url: "/writing" }
                     ]
                 },
                 {
@@ -304,7 +304,7 @@ const timelineData = {
                     year: "2026",
                     category: "writing",
                     links: [
-                        { label: "Read the Article", url: "https://open.substack.com/pub/stuartbladon/p/wearables-of-loving-grace?r=2rvhu6&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true" }
+                        { label: "Read the Article", url: "/wearables-of-loving-grace" }
                     ]
                 },
                 {
@@ -346,11 +346,11 @@ const timelineData = {
                     id: "l10n1",
                     title: "Tireless Guardians",
                     description: "Personal health in the era of superintelligence",
-                    details: "My essay on personal health in the era of superintelligence: what it means to have tireless guardians of your health, and what it takes to build them. Read it on Substack.",
+                    details: "My essay on personal health in the era of superintelligence: what it means to have tireless guardians of your health, and what it takes to build them.",
                     year: "2026",
                     category: "writing",
                     links: [
-                        { label: "Read the Essay", url: "https://stuartbladon.substack.com/p/tireless-guardians" }
+                        { label: "Read the Essay", url: "/tireless-guardians" }
                     ]
                 },
                 {
