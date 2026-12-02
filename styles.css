@@ -53,11 +53,11 @@ h1 {
 }
 
 .subtitle {
-    font-size: 0.72rem;
+    font-size: 0.81rem;
     font-weight: 400;
     color: var(--ink-faint);
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
 }
 
 .social-links {
@@ -70,9 +70,9 @@ h1 {
 .social-links a {
     color: var(--ink-soft);
     text-decoration: none;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.81rem;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
     padding-bottom: 3px;
     border-bottom: 1px solid transparent;
     transition: color 0.2s ease, border-color 0.2s ease;
@@ -148,9 +148,9 @@ h1 {
 footer {
     text-align: center;
     color: var(--ink-ghost);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
 }
 
 .hint-mobile {
@@ -219,9 +219,9 @@ footer {
 
 .modal-category {
     display: inline-block;
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
+    font-size: 0.69rem;
+    text-transform: lowercase;
+    letter-spacing: 0.03em;
     padding: 4px 11px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -311,9 +311,9 @@ footer {
 }
 
 .connection-label {
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
+    font-size: 0.69rem;
+    text-transform: lowercase;
+    letter-spacing: 0.03em;
     color: var(--ink-ghost);
     display: block;
     margin-bottom: 0.6rem;
@@ -354,7 +354,7 @@ footer {
     }
 
     .subtitle {
-        font-size: 0.68rem;
+        font-size: 0.76rem;
     }
 
     .social-links {
@@ -362,7 +362,7 @@ footer {
     }
 
     .social-links a {
-        font-size: 0.68rem;
+        font-size: 0.76rem;
         padding: 8px 4px 3px;
     }
 
@@ -406,7 +406,7 @@ footer {
     }
 
     footer {
-        font-size: 0.62rem;
+        font-size: 0.69rem;
     }
 }
 
@@ -426,7 +426,7 @@ footer {
     }
 
     .subtitle {
-        font-size: 0.62rem;
+        font-size: 0.69rem;
     }
 
     .social-links {
@@ -434,7 +434,7 @@ footer {
     }
 
     .social-links a {
-        font-size: 0.64rem;
+        font-size: 0.72rem;
     }
 
     .canvas-container {
@@ -468,7 +468,7 @@ footer {
     }
 
     .modal-category {
-        font-size: 0.58rem;
+        font-size: 0.65rem;
     }
 
     .modal-body p {
@@ -525,7 +525,7 @@ footer {
     }
 
     .subtitle {
-        font-size: 0.6rem;
+        font-size: 0.67rem;
     }
 
     .social-links {

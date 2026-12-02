@@ -27,16 +27,16 @@ body {
 
 a { color: inherit; }
 
-/* Top and bottom bars, in the home page's mono caps */
+/* Top and bottom bars, in the home page's mono lowercase */
 .site-nav, .site-foot {
     max-width: var(--measure);
     margin: 0 auto;
     display: flex;
     gap: 2rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.81rem;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
 }
 
 .site-nav { padding: 2.25rem 0 0; }
@@ -81,9 +81,9 @@ a { color: inherit; }
 .post-head time,
 .index time {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.81rem;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
     color: var(--ink-faint);
 }
 
@@ -181,9 +181,9 @@ a { color: inherit; }
     display: block;
     font-family: var(--font-mono);
     font-weight: 400;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
     color: var(--ink-faint);
     margin-bottom: 0.35rem;
 }

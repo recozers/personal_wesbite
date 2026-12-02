@@ -19,16 +19,6 @@
       "source": "/thoughts-on-ai-that-i-will-inevitably",
       "destination": "/thoughts-on-ai-that-i-will-inevitably-change",
       "permanent": true
-    },
-    {
-      "source": "/the-economics-of-cyber-crime-are",
-      "destination": "/the-economics-of-cyber-crime-are-changing",
-      "permanent": true
-    },
-    {
-      "source": "/thoughts-on-ai-that-i-will-inevitably",
-      "destination": "/thoughts-on-ai-that-i-will-inevitably-change",
-      "permanent": true
     }
   ],
   "rewrites": [
